@@ -154,6 +154,7 @@ Surface these on the site (a section on Contact Us, or its own small page). Keep
 
 ## How to Reach
 - **By road:** On the Bangalore–Goa Highway, 7 km from Ramnagar, in Nagargali gram panchayat — 500 m off the highway.
+- **Drive times (Google Maps, checked 30 Dec 2026; owner chose to publish these):** Belagavi 62 km / ~1.5 hr; Dharwad 57 km / ~1.5 hr; Hubballi 77 km / ~2 hr.
 - **Nearest airports:** Belgaum, Hubballi, and Goa.
 - **Nearest railhead:** Londa Junction.
 

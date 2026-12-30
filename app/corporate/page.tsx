@@ -17,7 +17,7 @@ const features = [
   },
   {
     title: "Easy to Reach",
-    body: "Roughly 1.5 hours from Belagavi and Dharwad, about 2 from Hubballi — and just 500 m off the Bangalore–Goa highway.",
+    body: "About 60 km from Belagavi and Dharwad, roughly 1.5 hours by road, and about 2 hours from Hubballi. Just 500 m off the Bangalore–Goa highway.",
   },
   {
     title: "Conference & AV Ready",

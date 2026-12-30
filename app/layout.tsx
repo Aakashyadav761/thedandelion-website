@@ -28,6 +28,9 @@ export const metadata: Metadata = {
   description:
     "A jungle resort on the fringes of Dandeli forest in the Western Ghats. Cottages, huts, pool, guided nature walks, and wildlife — near Ramnagar, Belgavi, Karnataka.",
   metadataBase: new URL("https://www.thedandelion.in"),
+  // "./" resolves against each page's own path, so every page gets its own
+  // canonical URL (without query strings such as ad-tracking parameters).
+  alternates: { canonical: "./" },
   openGraph: {
     title: "The Dandelion – Colonels’ Jungle Resort",
     description:
@@ -59,7 +62,7 @@ const jsonLd = {
   name: "The Dandelion – Colonels’ Jungle Resort",
   url: "https://www.thedandelion.in",
   description:
-    "A jungle resort on the fringes of Dandeli forest in the Western Ghats, on the Bangalore - Goa Highway, near Ramnagar, Belgavi, Karnataka. 1 hour drive from Belgaum, Hubbali and Darwad.",
+    "A jungle resort on the fringes of Dandeli forest in the Western Ghats, on the Bangalore - Goa Highway, near Ramnagar, Belgavi, Karnataka. About 60 km from Belagavi and Dharwad, roughly 1.5 hours by road, and about 2 hours from Hubballi.",
   telephone: "+91-7764006404",
   address: {
     "@type": "PostalAddress",

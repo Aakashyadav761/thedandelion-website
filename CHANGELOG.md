@@ -10,6 +10,19 @@ A record of what changed on the website and why, newest first.
 
 ---
 
+## 30 December 2026 — SEO: canonical addresses and drive-time correction
+
+**Every page now declares its official address** (a canonical tag). The same page can be
+reached through different links, such as ones with ad-tracking added; search engines are now
+told to treat them all as one page. Set once in `app/layout.tsx`, so new pages get it too.
+
+**Drive times corrected.** The hidden description for search engines said the resort was one
+hour from Belgaum, Hubballi and Dharwad, which disagreed with the Corporate page. Both now use
+times checked on Google Maps: about 60 km and 1.5 hours from Belagavi and Dharwad, and about
+2 hours from Hubballi.
+
+---
+
 ## 30 December 2026 — Live rates, booking links, and ads tracking
 
 **Room rates on `/accommodation` are now live from the booking engine.**
