@@ -20,6 +20,12 @@ const mulish = Mulish({
   display: "swap",
 });
 
+/**
+ * Every page refreshes within 15 minutes of an edit being published in Studio.
+ * Set here rather than per page because the footer, on every page, reads Sanity.
+ */
+export const revalidate = 900;
+
 export const metadata: Metadata = {
   title: {
     default: "The Dandelion – Colonels’ Jungle Resort | Western Ghats, Karnataka",
