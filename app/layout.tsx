@@ -4,6 +4,7 @@ import "./globals.css";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import { GoogleAnalytics } from "@next/third-parties/google";
+import Script from "next/script";
 
 const cormorant = Cormorant_Garamond({
   weight: ["400", "500", "600"],
@@ -97,6 +98,13 @@ export default function RootLayout({
         <main className="flex-1">{children}</main>
         <Footer />
         <GoogleAnalytics gaId="G-3YSTT1N5GT" />
+        {/* Google Ads tag: stores the ad click ID on thedandelion.in so the
+            Bolt Direct Booking conversion on booking.thedandelion.in is attributed. */}
+        <Script id="google-ads-config" strategy="afterInteractive">
+          {`window.dataLayer = window.dataLayer || [];
+function gtag(){window.dataLayer.push(arguments);}
+gtag('config', 'AW-11093625243');`}
+        </Script>
       </body>
     </html>
   );
