@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import AnnouncementBanner from "@/components/layout/AnnouncementBanner";
 
 export const metadata: Metadata = {
   title: "Groups & Events",
@@ -36,8 +35,6 @@ const WhatsAppIcon = () => (
 export default function GroupsPage() {
   return (
     <>
-      <AnnouncementBanner />
-
       {/* ─── Hero ─── */}
       <section className="relative h-[60vh] min-h-[420px] flex items-end overflow-hidden">
         <Image

@@ -1,13 +1,14 @@
 import Image from "next/image";
 import Link from "next/link";
 import MobileMenu from "./MobileMenu";
+import { BOLT_BOOK_URL } from "@/lib/bolt";
 
 const navLinks = [
   { href: "/", label: "Home" },
   { href: "/accommodation", label: "Accommodation" },
   { href: "/kitchen", label: "Kitchen" },
   { href: "/corporate", label: "Corporate" },
-  { href: "/groups", label: "Groups & Events" },
+  { href: "/groups", label: "Groups" },
   { href: "/galleries", label: "Galleries" },
   { href: "/activities", label: "Activities" },
   { href: "/around-us", label: "Around Us" },
@@ -38,16 +39,26 @@ export default function Header() {
         </Link>
 
         {/* Desktop nav */}
-        <nav className="hidden lg:flex items-center gap-5 xl:gap-7">
+        <nav className="hidden lg:flex items-center gap-5 xl:gap-6">
           {navLinks.map(({ href, label }) => (
             <Link
               key={href}
               href={href}
-              className="text-sm font-body font-medium tracking-wide text-cream/90 hover:text-gold transition-colors duration-200"
+              className="text-sm font-body font-medium tracking-wide whitespace-nowrap text-cream/90 hover:text-gold transition-colors duration-200"
             >
               {label}
             </Link>
           ))}
+          {/* Booking engine is a separate site with no link back here, so it
+              opens in its own tab — that is what lets guests return. */}
+          <a
+            href={BOLT_BOOK_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="ml-1 bg-gold text-brown-dark font-body font-semibold text-sm tracking-wide px-4 py-2 rounded hover:bg-gold/90 transition-colors whitespace-nowrap"
+          >
+            Book
+          </a>
         </nav>
 
         {/* Mobile / tablet menu trigger */}

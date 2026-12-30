@@ -3,7 +3,10 @@ import Image from "next/image";
 import UnitSection, { type UnitData } from "@/components/accommodation/UnitSection";
 import { sanityClient } from "@/lib/sanity";
 import type { Room } from "@/lib/types";
-import AnnouncementBanner from "@/components/layout/AnnouncementBanner";
+import { getBoltRates, normaliseUnitName, BOLT_ROOMS_URL } from "@/lib/bolt";
+
+/** Rates come from Bolt and move with demand — refresh them periodically. */
+export const revalidate = 900;
 
 export const metadata: Metadata = {
   title: "Accommodation",
@@ -14,7 +17,7 @@ export const metadata: Metadata = {
 async function getPublishedRooms(): Promise<Room[]> {
   return sanityClient.fetch(
     `*[_type == "room" && isPublished == true] | order(unitType asc) {
-      _id, _type, name, unitType, description, rate, rateIncludes,
+      _id, _type, name, unitType, description, rateIncludes,
       maxAdults, extraPersonCharge, whatsappMessage, isPublished, facilities
     }`
   );
@@ -48,7 +51,7 @@ const unitImages: Record<string, { images: UnitData["images"]; imageLayout: "lef
   },
 };
 
-function buildUnitData(rooms: Room[]): UnitData[] {
+function buildUnitData(rooms: Room[], liveRates: Map<string, { price: number }>): UnitData[] {
   // Group rooms by unitType, take the first room's text fields as representative
   const byType = new Map<string, Room[]>();
   for (const room of rooms) {
@@ -57,7 +60,7 @@ function buildUnitData(rooms: Room[]): UnitData[] {
     byType.set(room.unitType, arr);
   }
 
-  return Array.from(byType.entries()).map(([unitType, group], i) => {
+  return Array.from(byType.entries()).map(([unitType, group]) => {
     const rep = group[0];
     const imgs = unitImages[unitType] ?? { imageLayout: "left" as const, images: [] };
     return {
@@ -66,7 +69,9 @@ function buildUnitData(rooms: Room[]): UnitData[] {
       count: group.length,
       heading: unitType.replace(/s$/, ""), // "Cottages" → "Cottage"
       description: rep.description ?? "",
-      rate: rep.rate ?? null,
+      // Price comes from Bolt only. Deliberately NOT falling back to the rate
+      // stored in Sanity: a stale price is worse than no price.
+      liveRate: liveRates.get(normaliseUnitName(unitType))?.price ?? null,
       rateIncludes: rep.rateIncludes ?? "room + breakfast",
       maxAdults: rep.maxAdults,
       extraPersonCharge: rep.extraPersonCharge ?? null,
@@ -81,12 +86,10 @@ function buildUnitData(rooms: Room[]): UnitData[] {
 }
 
 export default async function AccommodationPage() {
-  const rooms = await getPublishedRooms();
-  const units = buildUnitData(rooms);
+  const [rooms, liveRates] = await Promise.all([getPublishedRooms(), getBoltRates()]);
+  const units = buildUnitData(rooms, liveRates);
   return (
     <>
-      <AnnouncementBanner />
-
       {/* ─── Page hero ─── */}
       <section className="relative h-[55vh] min-h-[380px] flex items-end overflow-hidden">
         <Image
@@ -109,6 +112,18 @@ export default async function AccommodationPage() {
           <p className="mt-4 font-body text-sm text-cream/60 tracking-wide">
             Check-in: 2:00&nbsp;PM &nbsp;·&nbsp; Check-out: 11:00&nbsp;AM
           </p>
+          <a
+            href={BOLT_ROOMS_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mt-6 inline-flex items-center gap-2 bg-gold text-brown-dark font-body font-semibold text-sm tracking-wide px-7 py-3.5 rounded hover:bg-gold/90 transition-colors"
+          >
+            <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <rect x="3" y="4" width="18" height="18" rx="2" />
+              <path d="M16 2v4M8 2v4M3 10h18" />
+            </svg>
+            Check Availability &amp; Book
+          </a>
         </div>
       </section>
 
@@ -122,7 +137,8 @@ export default async function AccommodationPage() {
           </div>
           <p className="font-body text-base md:text-lg text-brown-body leading-relaxed">
             Family and Couple oriented stays on 11 acres of forested land — each built to let you
-            slow down and settle in. All rates are flat per-night and include breakfast.
+            slow down and settle in. All rates are per-night and include breakfast. Rates vary by
+            date — the prices below are live from our booking system.
           </p>
           <div className="flex items-center justify-center gap-4 mt-6">
             <span className="h-px w-12 bg-earthen/50" />

@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import { BOLT_BOOK_URL } from "@/lib/bolt";
 
 interface NavLink {
   href: string;
@@ -49,6 +50,20 @@ export default function MobileMenu({ navLinks }: MobileMenuProps) {
               </Link>
             ))}
           </nav>
+          {/* Opens in its own tab: Bolt carries no link back to this site. */}
+          <a
+            href={BOLT_BOOK_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={() => setOpen(false)}
+            className="mt-4 flex items-center justify-center gap-2 bg-gold text-brown-dark font-body font-semibold text-base tracking-wide px-5 py-3.5 rounded hover:bg-gold/90 transition-colors"
+          >
+            <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <rect x="3" y="4" width="18" height="18" rx="2" />
+              <path d="M16 2v4M8 2v4M3 10h18" />
+            </svg>
+            Check Availability &amp; Book
+          </a>
         </div>
       )}
     </div>
