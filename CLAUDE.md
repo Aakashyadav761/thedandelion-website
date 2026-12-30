@@ -164,6 +164,29 @@ All SEO infrastructure is in place. Do not duplicate or override these in indivi
 - **Apostrophe convention:** All instances of "Colonels'" in metadata use the Unicode right single quotation mark `’` (not a straight apostrophe `'`) to avoid HTML entity encoding in social previews.
 - **Reference doc:** `SEO.md` in the project root lists every page's current title and description.
 
+## Changelogs — keep both, and keep them separate
+
+Two changelogs, deliberately split because **this repository is public**:
+
+| File | Tracked? | Holds |
+|------|----------|-------|
+| `CHANGELOG.md` | Yes — **public** | What changed on the website and why, in plain language |
+| `CHANGELOG-INTERNAL.md` | No — gitignored, **local only** | The same history plus rate strategy, traffic figures, business-plan detail, infrastructure/account notes, incidents, and corrections |
+
+**After any substantive change, add an entry to both** — the public one sanitised, the
+internal one complete. Don't duplicate sensitive content into the public file, and don't
+leave the internal one as the only record of a website change.
+
+**The test:** if you are writing a number that is not already visible on the public site, it
+belongs in `CHANGELOG-INTERNAL.md` only. Rates shown on the site are fine; margin, GST
+positioning, room counts from the business plan, and Google traffic percentages are not.
+
+Before staging, confirm the split still holds:
+```
+git check-ignore CHANGELOG-INTERNAL.md   # must print the path
+```
+Other local-only files under the same rule: `TODO.md`, `KITCHEN-PAGE-BRIEF.md`, `GIT-AUTH.md`.
+
 ## Out of Scope for v1
 - Online payments
 - Live availability / calendar booking
