@@ -104,6 +104,8 @@ export interface RouteStop {
   distance?: string;
   driveTime?: string;
   goodFor?: string;
+  /** Google Maps listing for the place, so a reader can navigate or call it. */
+  mapLink?: string;
 }
 
 export interface RouteTable {

@@ -23,7 +23,21 @@ function RouteTableBlock({ value }: { value: RouteTable }) {
             {value.stops.map((stop) => (
               <tr key={stop._key} className="border-t border-earthen/30 align-top">
                 <th scope="row" className="px-3 sm:px-4 py-3 font-semibold text-brown-dark">
-                  {stop.place}
+                  {/* Where the place has its own Google Maps listing, let the reader
+                      open it: a listing carries directions and a call button, which a
+                      dropped pin does not. */}
+                  {stop.mapLink ? (
+                    <a
+                      href={stop.mapLink}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-gold-dark underline underline-offset-2 hover:text-brown-dark"
+                    >
+                      {stop.place}
+                    </a>
+                  ) : (
+                    stop.place
+                  )}
                   {stop.goodFor && (
                     <span className="sm:hidden block mt-0.5 font-normal text-xs text-brown-body">
                       {stop.goodFor}

@@ -10,6 +10,24 @@ A record of what changed on the website and why, newest first.
 
 ---
 
+## 31 December 2026 — Guide route tables checked, and places now link to their map listings
+
+**Every distance and driving time in the guides was re-checked against Google Maps** on
+31 December 2026. All of them held up; the published figures are slightly conservative, which
+is the safer way round, so nothing needed changing.
+
+**Place names in the route tables are now links.** Tap a charger, a jeep stand or a station and
+its own Google Maps listing opens, with directions, opening hours and reviews.
+
+**The three charger links in the EV guide used to drop a pin at a map coordinate.** A pin shows
+a location but not the business, so there was no way through to its listing. They now open the
+listing itself. Links were also added for the Dandeli charger, the Dudhsagar jeep stand, Londa
+Junction, the Old Magazine House at Ganeshgudi and Phansoli.
+
+Guides can now carry a Google Maps link on any route-table row, set in Studio.
+
+---
+
 ## 31 December 2026 — Travel guides lead with booking
 
 At the end of every travel guide, the main button is now **Check Availability & Book**, which

@@ -163,6 +163,13 @@ export const guideSchema = {
                     { name: "distance", title: "Distance", type: "string" },
                     { name: "driveTime", title: "Driving time", type: "string" },
                     { name: "goodFor", title: "Good for", type: "string" },
+                    {
+                      name: "mapLink",
+                      title: "Google Maps link",
+                      type: "url",
+                      description:
+                        "Optional. Link to the place's own Google Maps listing, so a reader can get directions or call it. Use the listing, not a dropped pin.",
+                    },
                   ],
                   preview: { select: { title: "place", subtitle: "distance" } },
                 },
