@@ -10,6 +10,13 @@ A record of what changed on the website and why, newest first.
 
 ---
 
+## 31 December 2026 — Safari drive time corrected
+
+Around Us now gives the drive to the Dandeli jungle safari as about 1 hr 35 min, from Google
+Maps, matching the birdwatching guide. It used to say 1 hr 20 min.
+
+---
+
 ## 31 December 2026 — Travel guides section
 
 **New `/guides` section** for travel articles, such as how to drive from Bangalore to Goa.

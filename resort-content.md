@@ -116,7 +116,7 @@ Transcription deviations from the owner's PDF, all agreed 1 Oct 2026:
 The resort sits on the edge of Dandeli forest in the Western Ghats, on the Kali River — a well-known nature-and-adventure region. **The resort assists with booking these free of cost**, except the jungle safari (tickets are bought at the counter on site).
 
 - **River-based activities on the Kali River** — white-water rafting, kayaking, coracle / boat rides (and ziplining / river crossing at the river area). ~40–50 min drive. Rapids best Oct–Mar.
-- **Jungle safari** in the Dandeli Wildlife Sanctuary — ~1 hr 20 min drive. Tickets bought at the counter (not pre-booked by the resort).
+- **Jungle safari** in the Dandeli Wildlife Sanctuary — ~1 hr 35 min drive. Tickets bought at the counter (not pre-booked by the resort).
 - **Syntheri Rocks** — ~1 hr 40 min drive.
 - Birdwatching is also superb across the region (200+ species).
 

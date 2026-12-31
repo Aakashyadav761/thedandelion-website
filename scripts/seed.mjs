@@ -144,7 +144,7 @@ const attractions = [
     name: "Jungle Safari — Dandeli Wildlife Sanctuary",
     description:
       "A safari through the Dandeli Wildlife Sanctuary. Tickets are bought at the counter on site (not pre-booked by the resort). The resort assists with planning free of cost.",
-    distance: "~1 hr 20 min drive",
+    distance: "~1 hr 35 min drive",
   },
   {
     _id: "attraction-syntheri-rocks",
