@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { sanityClient } from "@/lib/sanity";
+import { getGuides } from "@/lib/guides";
 
 const quickLinks = [
   { href: "/accommodation", label: "Accommodation" },
@@ -15,7 +16,13 @@ const quickLinks = [
 ];
 
 export default async function Footer() {
-  const site = await sanityClient.fetch(`*[_type == "siteContent"][0]{ email }`);
+  const [site, guides] = await Promise.all([
+    sanityClient.fetch(`*[_type == "siteContent"][0]{ email }`),
+    getGuides(),
+  ]);
+  // The Travel Guides link appears only once a guide has been published.
+  const links =
+    guides.length > 0 ? [...quickLinks, { href: "/guides", label: "Travel Guides" }] : quickLinks;
   const email: string = site?.email ?? "Help@theDandelion.in";
   return (
     <footer className="bg-forest text-cream/80 font-body">
@@ -50,7 +57,7 @@ export default async function Footer() {
               Explore
             </h3>
             <ul className="flex flex-col md:items-center gap-2">
-              {quickLinks.map(({ href, label }) => (
+              {links.map(({ href, label }) => (
                 <li key={href}>
                   <Link
                     href={href}

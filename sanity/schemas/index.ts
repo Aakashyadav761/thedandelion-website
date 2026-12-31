@@ -8,6 +8,7 @@ import { attractionSchema } from "./attraction";
 import { jobSchema } from "./job";
 import { siteContentSchema } from "./siteContent";
 import { menuSectionSchema } from "./menuSection";
+import { guideSchema } from "./guide";
 
 export const schemaTypes = [
   roomSchema,
@@ -17,4 +18,5 @@ export const schemaTypes = [
   jobSchema,
   siteContentSchema,
   menuSectionSchema,
+  guideSchema,
 ];

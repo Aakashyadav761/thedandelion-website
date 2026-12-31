@@ -68,6 +68,7 @@ The project root path contains a space (`D Drive/`) which causes Turbopack to mi
 - **Activities & Facilities** — in-house offerings, pulled from Sanity
 - **Around Us** — nearby local attractions, pulled from Sanity
 - **Dandelion Kitchen** (`/kitchen`) — the restaurant's own page, built for drivers on the Bangalore–Goa highway deciding on a 500 m detour, NOT for holiday researchers. Mobile-first and deliberately light — the overwhelming majority of this listing's traffic is mobile and most of it arrives via Maps, and local signal in the area is weak. (Exact traffic figures are in the internal brief, which is deliberately untracked.) The first mobile screen must answer: what food, when, how far, can I just turn up. Menu comes from Sanity; hours, address and directions are page constants. See the "Dandelion Kitchen" section in `resort-content.md` for the confirmed facts — especially the hours rule below.
+- **Travel Guides** (`/guides`, `/guides/[slug]`) — articles from Sanity (`guide`). Always read them through `lib/guides.ts`, which returns published articles only and handles the local draft preview. The section, footer link and sitemap entries stay hidden until one guide is published. To preview drafts locally: `GUIDES_PREVIEW=1 npm run dev`. Every distance, time and road claim in a guide needs a source or the owner's confirmation.
 - **Contact Us** — the resort's story / ideology + contact details + embedded map
 - **Jobs** — current openings (pulled from Sanity; roles: Manager, Assistant Manager, Chef, Housekeeping, Restaurant Staff, Maintenance Staff) + a Web3Forms application form. Fields ONLY: name, email, phone, role (dropdown of the roles above), and a message box. No file upload — include a line telling applicants to email their CV to Help@theDandelion.in.
 
@@ -86,6 +87,7 @@ The project root path contains a space (`D Drive/`) which causes Turbopack to mi
 - **Attraction (Around Us):** name, description, image, distance, optional mapLink
 - **Job:** title (e.g. Manager, Assistant Manager, Chef, Housekeeping, Restaurant Staff, Maintenance Staff), location, type (full-time / part-time / seasonal), description, isOpen
 - **MenuSection (Dandelion Kitchen menu):** title, order, note (optional), items[] — each item has name, price (optional; empty shows "On request"), isVeg, isSignature. Menu prices are rates: they belong in Sanity, never hard-coded.
+- **Guide (travel article):** title, slug, seoTitle (optional), summary, heroImage + alt, firstPublished, lastChecked, body (rich text, photos, photo grids, route table). Photos that are not the resort’s own must have `credit` filled in
 - **SiteContent (singleton):** resort story / ideology, contact details, address, social links
 
 ## Brand & Design
@@ -156,7 +158,7 @@ All SEO infrastructure is in place. Do not duplicate or override these in indivi
 
 - **Canonical domain:** `https://www.thedandelion.in` — `metadataBase` in `app/layout.tsx` is set to this.
 - **Title template:** `"%s | The Dandelion – Colonels’ Jungle Resort"` — all pages must export a short `title` string (e.g. `"Accommodation"`) and the suffix is appended automatically. Never set a full standalone title on a page.
-- **Sitemap:** `app/sitemap.ts` — includes 9 public pages (`/`, `/accommodation`, `/kitchen`, `/activities`, `/around-us`, `/galleries`, `/contact`, `/groups`, `/corporate`). Excludes `/jobs`, `/privacy-policy`, `/terms-and-conditions`.
+- **Sitemap:** `app/sitemap.ts` — includes 9 public pages (`/`, `/accommodation`, `/kitchen`, `/activities`, `/around-us`, `/galleries`, `/contact`, `/groups`, `/corporate`), plus `/guides` and each guide once published. Excludes `/jobs`, `/privacy-policy`, `/terms-and-conditions`.
 - **Robots:** `app/robots.ts` — allows all crawlers, sitemap at `https://www.thedandelion.in/sitemap.xml`.
 - **Open Graph + Twitter Card:** Defined in root layout metadata. OG image at `public/og-image.jpeg` (1200×630), served from `https://www.thedandelion.in/og-image.jpeg`.
 - **JSON-LD:** `LodgingBusiness` schema injected via `<script type="application/ld+json">` in `<head>` in `app/layout.tsx`.

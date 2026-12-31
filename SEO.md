@@ -35,6 +35,11 @@
 - **Title:** Galleries | The Dandelion – Colonels' Jungle Resort
 - **Description:** Photos of The Dandelion – Colonels' Jungle Resort: the pool, cottages, huts, Dandelion Kitchen, and the forest surroundings.
 
+### Travel Guides `/guides`
+- **Title:** Travel Guides | The Dandelion – Colonels' Jungle Resort
+- **Description:** Practical guides to the road between Bangalore and Goa, Dandeli forest and the Western Ghats, from The Dandelion – Colonels’ Jungle Resort near Ramnagar.
+- **Each guide:** title, description and share image come from Sanity. `Article` JSON-LD.
+
 ### Contact Us `/contact`
 - **Title:** Contact Us | The Dandelion – Colonels' Jungle Resort
 - **Description:** Get in touch with The Dandelion – Colonels' Jungle Resort. Find us on the Bangalore–Goa Highway, 7 km from Ramnagar, Karnataka.

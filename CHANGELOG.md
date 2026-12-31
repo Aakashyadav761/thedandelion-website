@@ -10,6 +10,24 @@ A record of what changed on the website and why, newest first.
 
 ---
 
+## 31 December 2026 — Travel guides section
+
+**New `/guides` section** for travel articles, such as how to drive from Bangalore to Goa.
+Articles are written and edited in Sanity at `/studio` under "Travel Guide", with headings,
+photos, links and a route table. A published article appears on the site within 15 minutes.
+
+**Photo credits and photo grids.** Photos by other people show the photographer, the source and
+the licence, as their free licences require. Several photos can be shown together in a grid.
+
+**Unpublished articles stay hidden.** Until the first one is published, the section, its footer
+link and its sitemap entries do not appear at all.
+
+**First eight guides:** where to stay near Hubli and Dharwad on the way to Goa, Bangalore to Goa
+by road, EV charging, Dudhsagar Falls, Kali River rafting, birdwatching, team offsites, and
+Dandeli in the monsoon.
+
+---
+
 ## 30 December 2026 — SEO: canonical addresses and drive-time correction
 
 **Every page now declares its official address** (a canonical tag). The same page can be

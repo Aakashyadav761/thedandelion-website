@@ -1,3 +1,5 @@
+import type { PortableTextBlock } from "@portabletext/react";
+
 // TypeScript types for all Sanity document types.
 // These mirror the Sanity schemas in sanity/schemas/.
 
@@ -94,4 +96,56 @@ export interface MenuSection {
   order: number;
   note?: string;
   items: MenuItem[];
+}
+
+export interface RouteStop {
+  _key: string;
+  place: string;
+  distance?: string;
+  driveTime?: string;
+  goodFor?: string;
+}
+
+export interface RouteTable {
+  _key: string;
+  _type: "routeTable";
+  caption?: string;
+  stops?: RouteStop[];
+}
+
+export interface PhotoCredit {
+  name?: string;
+  sourceUrl?: string;
+  license?: string;
+  licenseUrl?: string;
+}
+
+export interface GuidePhoto extends Omit<SanityImage, "_type"> {
+  _key: string;
+  _type: "photo";
+  title?: string;
+  caption?: string;
+  credit?: PhotoCredit;
+}
+
+export interface PhotoGrid {
+  _key: string;
+  _type: "photoGrid";
+  photos?: GuidePhoto[];
+}
+
+export interface GuideSummary {
+  _id: string;
+  title: string;
+  slug: string;
+  summary: string;
+  heroImage: SanityImage & { credit?: PhotoCredit };
+  updatedAt: string;
+}
+
+export interface Guide extends GuideSummary {
+  seoTitle?: string;
+  firstPublished: string;
+  lastChecked?: string;
+  body: Array<PortableTextBlock | RouteTable | GuidePhoto | PhotoGrid>;
 }
