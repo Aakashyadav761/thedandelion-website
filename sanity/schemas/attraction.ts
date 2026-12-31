@@ -27,7 +27,8 @@ export const attractionSchema = {
       name: "distance",
       title: "Distance / Drive Time",
       type: "string",
-      description: 'e.g. "~1 hr 40 min drive"',
+      description:
+        'e.g. "~1 hr 40 min drive". Start with "Several hours" to list it under Heritage Day Trips; anything else goes under Close to the Resort.',
     },
     {
       name: "mapLink",

@@ -28,6 +28,27 @@ Dandeli in the monsoon.
 
 ---
 
+## 31 December 2026 — New attractions appear on Around Us
+
+**Any attraction published in Studio now shows on the Around Us page.** Before, only the
+original seven could appear; new ones were silently left out. A new attraction goes under
+"Close to the Resort", or under "Heritage Day Trips" if its distance starts with "Several
+hours". The Distance field in Studio explains this. The existing seven are unchanged.
+
+---
+
+## 30 December 2026 — Studio edits reach the site by themselves, drafts never do
+
+**Published edits now appear within about 15 minutes.** Changes made in Studio to the menu,
+activities, attractions, jobs or contact details used to wait until the website was next
+redeployed. Every page now refreshes itself, as the accommodation page already did. The first
+visitor after the 15 minutes may still see the old version while the new one is prepared.
+
+**Unpublished drafts stay private.** An edit saved in Studio but not published could have
+appeared on the site at the next update. The website now reads published content only.
+
+---
+
 ## 30 December 2026 — SEO: canonical addresses and drive-time correction
 
 **Every page now declares its official address** (a canonical tag). The same page can be

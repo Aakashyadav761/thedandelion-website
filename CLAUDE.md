@@ -121,6 +121,8 @@ Use these exact values. Color encodes role — roughly a 60/30/10 split (sage / 
 - TypeScript, strict mode, no `any`
 - Server components by default
 - Keep all editable content in Sanity — never hard-code rates, room details, jobs, or attractions
+- The shared `sanityClient` reads published content only (`perspective: "published"` in `lib/sanity.ts`); keep it, because without it the token returns drafts
+- Pages refresh every 15 minutes via `revalidate` in `app/layout.tsx`, so Studio edits appear without a redeploy
 - Mobile-first and responsive
 - SEO: meaningful page titles, meta descriptions, and alt text on every image
 - Define the palette and fonts as Tailwind theme tokens (e.g. `bg-sage`, `text-gold`, `font-heading`) rather than scattering raw hex values
