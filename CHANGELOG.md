@@ -10,6 +10,15 @@ A record of what changed on the website and why, newest first.
 
 ---
 
+## 31 December 2026 — New attractions appear on Around Us
+
+**Any attraction published in Studio now shows on the Around Us page.** Before, only the
+original seven could appear; new ones were silently left out. A new attraction goes under
+"Close to the Resort", or under "Heritage Day Trips" if its distance starts with "Several
+hours". The Distance field in Studio explains this. The existing seven are unchanged.
+
+---
+
 ## 30 December 2026 — Studio edits reach the site by themselves, drafts never do
 
 **Published edits now appear within about 15 minutes.** Changes made in Studio to the menu,

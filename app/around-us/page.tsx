@@ -17,31 +17,53 @@ async function getAttractions(): Promise<Attraction[]> {
   );
 }
 
-// UI-only config: category label, colour, highlight, bookingNote — keyed by Sanity _id.
-// These are presentation details not stored in the CMS.
-const attractionUI: Record<string, {
+interface NearbyUI {
   category: string;
   categoryColour: string;
   highlight: string | null;
   bookingNote: string;
-}> = {
+}
+
+// UI-only config: category label, colour, highlight, bookingNote — keyed by Sanity _id.
+// These are presentation details not stored in the CMS. Attractions added in Studio
+// have no entry here and use the defaults below.
+const attractionUI: Record<string, NearbyUI> = {
   "attraction-kali-river":     { category: "Adventure",        categoryColour: "bg-gold/15 text-gold-dark",  highlight: "Rapids at their best: October–March",       bookingNote: "Resort assists with bookings, free of charge" },
   "attraction-jungle-safari":  { category: "Wildlife",         categoryColour: "bg-forest/15 text-forest",   highlight: "Tickets purchased at the counter on-site",  bookingNote: "Resort helps plan the trip; tickets not pre-bookable" },
   "attraction-syntheri-rocks": { category: "Nature",           categoryColour: "bg-sage/15 text-sage",        highlight: null,                                        bookingNote: "Resort assists with bookings, free of charge" },
   "attraction-birdwatching":   { category: "Nature & Wildlife",categoryColour: "bg-sage/15 text-sage",        highlight: "Best at dawn and dusk",                     bookingNote: "Guided walks arranged by the resort" },
 };
 
-// Heritage trips: those with distance "Several hours drive"
+const DEFAULT_NEARBY_UI: NearbyUI = {
+  category: "Nearby",
+  categoryColour: "bg-sage/15 text-sage",
+  highlight: null,
+  bookingNote: "Ask us about planning this trip",
+};
+
 const heritageUI: Record<string, { tag: string }> = {
   "attraction-hampi":   { tag: "UNESCO World Heritage" },
   "attraction-badami":  { tag: "Rock-cut Temples" },
   "attraction-pattadakal": { tag: "UNESCO World Heritage" },
 };
 
+const DEFAULT_HERITAGE_UI = { tag: "Day Trip" };
+
+/**
+ * Far-off trips go under "Heritage Day Trips", everything else under "Close to
+ * the Resort". For attractions added in Studio, the distance text decides; the
+ * Distance field's help text there tells the owner so.
+ */
+function isHeritageTrip({ _id, distance }: Attraction): boolean {
+  if (_id in heritageUI) return true;
+  if (_id in attractionUI) return false;
+  return /^\s*several hours/i.test(distance ?? "");
+}
+
 export default async function AroundUsPage() {
   const allAttractions = await getAttractions();
-  const nearbyAttractions = allAttractions.filter((a) => a._id in attractionUI);
-  const heritageTrips = allAttractions.filter((a) => a._id in heritageUI);
+  const nearbyAttractions = allAttractions.filter((a) => !isHeritageTrip(a));
+  const heritageTrips = allAttractions.filter(isHeritageTrip);
   return (
     <>
       {/* ─── Page hero ─── */}
@@ -106,7 +128,7 @@ export default async function AroundUsPage() {
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
             {nearbyAttractions.map((attr) => {
-              const ui = attractionUI[attr._id];
+              const ui = attractionUI[attr._id] ?? DEFAULT_NEARBY_UI;
               return (
                 <div
                   key={attr._id}
@@ -176,7 +198,7 @@ export default async function AroundUsPage() {
 
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-5">
             {heritageTrips.map((trip) => {
-              const ui = heritageUI[trip._id];
+              const ui = heritageUI[trip._id] ?? DEFAULT_HERITAGE_UI;
               return (
                 <div
                   key={trip._id}
