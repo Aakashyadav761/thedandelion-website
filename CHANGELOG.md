@@ -10,6 +10,18 @@ A record of what changed on the website and why, newest first.
 
 ---
 
+## 31 December 2026 — Travel guides lead with booking
+
+At the end of every travel guide, the main button is now **Check Availability & Book**, which
+opens the booking engine, in place of the WhatsApp enquiry that was there before. Seeing the
+cottages and huts is the second button, and WhatsApp stays as a link underneath for people with
+questions first. This matches the Accommodation page, where booking is already the main action.
+
+As everywhere else on the site, the booking engine opens in its own tab, so the guide stays
+open behind it and a reader can come back.
+
+---
+
 ## 31 December 2026 — Safari drive time corrected
 
 Around Us now gives the drive to the Dandeli jungle safari as about 1 hr 35 min, from Google
