@@ -5,6 +5,7 @@ import { notFound } from "next/navigation";
 import GuideBody from "@/components/guides/GuideBody";
 import PhotoCredit from "@/components/guides/PhotoCredit";
 import { getGuide, getGuides, guideImageUrl } from "@/lib/guides";
+import { BOLT_ROOMS_URL } from "@/lib/bolt";
 
 const SITE_URL = "https://www.thedandelion.in";
 const RESORT_NAME = "The Dandelion – Colonels’ Jungle Resort";
@@ -148,22 +149,40 @@ export default async function GuidePage({ params }: Props) {
           <p className="mt-4 mb-7 font-body text-sm text-cream/80 leading-relaxed">
             Cottages, huts and a garden kitchen, 500 m off the Bangalore–Goa highway near Ramnagar.
           </p>
+          {/* Booking leads: someone who has just read a guide is a warm lead, so the
+              primary action is live availability, not an enquiry. Bolt opens in its own
+              tab — it carries no link home, so keeping this tab is what lets them return. */}
           <div className="flex flex-wrap justify-center gap-3">
+            <a
+              href={BOLT_ROOMS_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 whitespace-nowrap bg-gold text-brown-dark font-body font-semibold text-sm tracking-wide px-7 py-3.5 rounded hover:bg-gold/90 transition-colors"
+            >
+              <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <rect x="3" y="4" width="18" height="18" rx="2" />
+                <path d="M16 2v4M8 2v4M3 10h18" />
+              </svg>
+              Check Availability &amp; Book
+            </a>
+            <Link
+              href="/accommodation"
+              className="whitespace-nowrap border border-cream/30 text-cream font-body font-semibold text-sm tracking-wide px-7 py-3.5 rounded hover:bg-cream/10 transition-colors"
+            >
+              See Cottages &amp; Huts
+            </Link>
+          </div>
+          <p className="mt-5 font-body text-sm text-cream/70">
+            Questions first?{" "}
             <a
               href={WA_LINK}
               target="_blank"
               rel="noopener noreferrer"
-              className="bg-gold text-brown-dark font-body font-semibold text-sm tracking-wide px-7 py-3.5 rounded hover:bg-gold/90 transition-colors"
+              className="font-semibold text-gold underline underline-offset-2 hover:text-cream transition-colors"
             >
               Enquire on WhatsApp
             </a>
-            <Link
-              href="/accommodation"
-              className="border border-cream/30 text-cream font-body font-semibold text-sm tracking-wide px-7 py-3.5 rounded hover:bg-cream/10 transition-colors"
-            >
-              See Rooms
-            </Link>
-          </div>
+          </p>
         </div>
       </section>
     </article>
